@@ -1,5 +1,7 @@
 # upi-paise-match
 
+[Hinglish mein padhein](README.hi.md)
+
 Match manual UPI collections by giving every pending order a **unique amount** — base price + a few paise.
 
 Two customers buy your ₹499 plan at the same time. One pays **₹499.01**, the other **₹499.02**. When the bank credit lands, the amount itself tells you which order it belongs to. No payment gateway, no guessing, no "bhaiya screenshot bhejo" in DMs.
