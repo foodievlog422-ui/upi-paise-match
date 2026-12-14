@@ -108,6 +108,18 @@ test("parsePaymentText extracts amount and UTR", () => {
   assert.deepEqual(parsePaymentText("hello"), { amountPaise: null, utr: null });
 });
 
+test("parsePaymentText extracts UPI RRN", () => {
+  const parsed = parsePaymentText("Credited Rs. 499.01. UPI RRN: 434512345678");
+  assert.deepEqual(parsed, { amountPaise: 49901, utr: "434512345678" });
+})
+
+test("parsePaymentText ignores account numbers when RRN is missing", () => {
+  const parsed = parsePaymentText(
+    "Credited Rs. 499.01. UPI RRN: N/A. A/c 000000000000"
+  );
+  assert.equal(parsed.utr, null);
+});
+
 test("allocator gives unique amounts for the same base price", () => {
   const alloc = createAllocator();
   const a = alloc.allocate({ orderId: "A", baseAmount: 499 });

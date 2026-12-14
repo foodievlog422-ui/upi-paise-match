@@ -185,7 +185,7 @@ export function parsePaymentText(text) {
   );
   const utrMatch = text.match(
     /(?:utr|ref(?:erence)?(?:\s*(?:no|number|id))?|txn(?:\s*id)?)\D{0,12}(\d{12})\b/i,
-  );
+  ) ?? text.match(/\brrn\b(?:\s+no\.?)?[\s:#-]*(\d{12})\b/i);
   return {
     amountPaise: amountMatch ? toPaise(amountMatch[1]) : null,
     utr: utrMatch ? utrMatch[1] : null,
